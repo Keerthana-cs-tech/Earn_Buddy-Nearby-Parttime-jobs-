@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Xerox Shop Jobs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        
+        
+        .hero-section {
+            background: linear-gradient(120deg, #4361ee, #3a0ca3);
+            color: white;
+            padding: 4rem 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-card {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .job-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.2);
+        }
+        
+        .job-header {
+            background: linear-gradient(120deg, var(--accent), var(--primary));
+            color: white;
+            padding: 1.2rem 1.5rem;
+        }
+        
+        .job-body {
+            padding: 1.5rem;
+        }
+        
+        .badge-custom {
+            background-color: #e0e7ff;
+            color: var(--primary);
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+        }
+        
+        .owner-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .owner-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+        
+        .owner-details {
+            background-color: rgba(248, 249, 250, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+        
+        .btn-apply {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-apply:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .distance-indicator {
+            background-color: #e0f7fa;
+            color: #00838f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0e7ff;
+            border-radius: 12px;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(30, 26, 26, 0.7), rgba(40, 49, 74, 0.7)), url('Images/main2.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            
+            border-radius: 0 0 30px 30px;
+            margin: 0;
+            height: 450px;
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .job-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Find Xerox Shop Jobs in Chennai</h1>
+            <p class="lead mb-4">Part-time opportunities near you with flexible shifts and competitive pay</p>
+            <div class="d-flex justify-content-center gap-2">
+                <div class="w-50">
+                    <input type="text" class="form-control form-control-lg" placeholder="Enter your location">
+                </div>
+                <button class="btn btn-light btn-lg px-4">
+                    <i class="fas fa-search me-2"></i>Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters -->
+            <div class="col-lg-3">
+                <div class="filter-card card p-3 mb-4">
+                    <h5 class="mb-3 fw-bold">Filter Jobs</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Gender Preference</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="male">
+                            <label class="form-check-label" for="male">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="female">
+                            <label class="form-check-label" for="female">Female</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="any" checked>
+                            <label class="form-check-label" for="any">Any Gender</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Distance</label>
+                        <select class="form-select">
+                            <option>Within 1 km</option>
+                            <option selected>Within 3 km</option>
+                            <option>Within 5 km</option>
+                            <option>Within 10 km</option>
+                            <option>Any distance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Shift Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="shortShift" checked>
+                            <label class="form-check-label" for="shortShift">Short Shift (3-4 hrs)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="fullDay" checked>
+                            <label class="form-check-label" for="fullDay">Full Day</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Pay Range (per day)</label>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="form-control me-2" placeholder="Min" value="300">
+                            <span class="mx-1">-</span>
+                            <input type="number" class="form-control ms-2" placeholder="Max" value="800">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100 mt-2">Apply Filters</button>
+                </div>
+                
+                <div class="card p-3">
+                    <h5 class="mb-3 fw-bold">Job Features</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Flexible Shifts</h6>
+                                <p class="text-muted mb-0 small">Choose timings that fit your schedule</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Daily Payments</h6>
+                                <p class="text-muted mb-0 small">Get paid immediately after shift</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Student Friendly</h6>
+                                <p class="text-muted mb-0 small">Perfect for college students</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold">Available Xerox Jobs</h3>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-primary">12 Jobs</span>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Sort by: Newest
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Newest First</a></li>
+                                <li><a class="dropdown-item" href="#">Highest Paying</a></li>
+                                <li><a class="dropdown-item" href="#">Nearest First</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job Cards -->
+                <div class="row">
+                    <!-- Job Card 1 -->
+                    <div class="col-md-6">
+                        <div class="job-card card">
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Penguin Xerox</h5>
+                                    <span class="distance-indicator">2.1 km</span>
+                                </div>
+                                <p class="mb-0">Velachery</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">Short Shift</span>
+                                    <span class="badge-custom">Full Day</span>
+                                    <span class="badge-custom">₹350-₹600/day</span>
+                                </div>
+                                <p class="text-muted">Photocopying, colour prints, basic MS Word formatting, lamination, take payments/cash register.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Contact:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner1">Rajesh Kumar</a>
+                                        </span>
+                                        <div id="owner1" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Rajesh Kumar</h6>
+                                                    <p class="mb-0 small">Owner, Penguin Xerox</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 98765 43210</p>
+                                            <p class="mb-1"><i class="fas fa-envelope me-2"></i>rajesh@penguinxerox.com</p>
+                                            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>No. 12, GST Road, Velachery, Chennai</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply text-white">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 2 -->
+                    <div class="col-md-6">
+                        <div class="job-card card">
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Student Xerox</h5>
+                                    <span class="distance-indicator">1.5 km</span>
+                                </div>
+                                <p class="mb-0">T. Nagar (Pondy Bazaar)</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">Afternoon Shift</span>
+                                    <span class="badge-custom">₹300-₹550/day</span>
+                                    <span class="badge-custom">Students Only</span>
+                                </div>
+                                <p class="text-muted">Fast photocopying for students, binding, laminating ID cards, handling counter service.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Contact:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner2">Priya Sharma</a>
+                                        </span>
+                                        <div id="owner2" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Priya Sharma</h6>
+                                                    <p class="mb-0 small">Owner, Student Xerox</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 87654 32109</p>
+                                            <p class="mb-1"><i class="fas fa-envelope me-2"></i>priya@studentxerox.com</p>
+                                            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>North Usman Road, T. Nagar, Chennai</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply text-white">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 3 -->
+                    <div class="col-md-6">
+                        <div class="job-card card">
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Annai Xerox</h5>
+                                    <span class="distance-indicator">0.8 km</span>
+                                </div>
+                                <p class="mb-0">Mylapore / T. Nagar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">Morning Shift</span>
+                                    <span class="badge-custom">Evening Shift</span>
+                                    <span class="badge-custom">₹300-₹600/day</span>
+                                </div>
+                                <p class="text-muted">Scanning, small image fixes (crop/resize), lamination, cash handling; longer shifts may pay more.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Contact:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner3">Vikram Singh</a>
+                                        </span>
+                                        <div id="owner3" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Vikram Singh</h6>
+                                                    <p class="mb-0 small">Owner, Annai Xerox</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 76543 21098</p>
+                                            <p class="mb-1"><i class="fas fa-envelope me-2"></i>vikram@annaixerox.com</p>
+                                            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Mylapore High Road, Chennai</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply text-white">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 4 -->
+                    <div class="col-md-6">
+                        <div class="job-card card">
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Printo</h5>
+                                    <span class="distance-indicator">3.2 km</span>
+                                </div>
+                                <p class="mb-0">Adyar (Franchise)</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">Franchise Shop</span>
+                                    <span class="badge-custom">₹400-₹700/day</span>
+                                    <span class="badge-custom">Training Provided</span>
+                                </div>
+                                <p class="text-muted">Counter sales, attended printing jobs, simple desktop tasks, customer support.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Contact:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner4">Ananya Patel</a>
+                                        </span>
+                                        <div id="owner4" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3 text-primary"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Ananya Patel</h6>
+                                                    <p class="mb-0 small">Manager, Printo Adyar</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 65432 10987</p>
+                                            <p class="mb-1"><i class="fas fa-envelope me-2"></i>ananya@printo.in</p>
+                                            <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Adyar Main Road, Chennai</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply text-white">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More Jobs Section -->
+                <div class="d-flex justify-content-center mt-4">
+                    <nav>
+                        <ul class="pagination">
+                            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gender-based Jobs Section -->
+    <section class="py-5 bg-light mt-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Part-time Jobs Based on Gender</h2>
+                <p class="text-muted">Find opportunities that match your preferences</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-pink-soft text-pink rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-female fa-2x"></i>
+                            </div>
+                            <h4 class="mb-3">Jobs for Women</h4>
+                            <p class="text-muted mb-4">These shops provide a comfortable environment for female employees with flexible timings and nearby locations.</p>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Annai Xerox, T. Nagar</span>
+                                    <span class="text-primary">0.8 km</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Printo, Adyar</span>
+                                    <span class="text-primary">1.2 km</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Student Xerox, Pondy Bazaar</span>
+                                    <span class="text-primary">1.5 km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-blue-soft text-primary rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-male fa-2x"></i>
+                            </div>
+                            <h4 class="mb-3">Jobs for Men</h4>
+                            <p class="text-muted mb-4">Opportunities with longer hours and locations near transportation hubs with higher earning potential.</p>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Koyambedu Wholesale Print</span>
+                                    <span class="text-primary">2.8 km</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Tambaram Stationery</span>
+                                    <span class="text-primary">3.5 km</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Local Binding & Xerox</span>
+                                    <span class="text-primary">2.1 km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- footer -->
+    <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+    
+   
+</body>
+</html>

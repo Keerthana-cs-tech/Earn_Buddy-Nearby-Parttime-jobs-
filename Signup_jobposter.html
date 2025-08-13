@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Signup for poster</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: none;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            padding: 1.2rem;
+            border: none;
+        }
+        
+        .form-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .kyc-section {
+            background-color: #f0f8ff;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #6c757d;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .step-line {
+            position: absolute;
+            height: 2px;
+            background-color: #e9ecef;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .progress-line {
+            position: absolute;
+            height: 2px;
+            background-color: var(--primary);
+            top: 50%;
+            left: 0;
+            width: 50%;
+            transform: translateY(-50%);
+            transition: width 0.3s ease;
+            z-index: 1;
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--accent), var(--success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .user-type-card {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .user-type-card:hover, .user-type-card.active {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .user-type-card.active .card-header {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        footer {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .login-prompt {
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .job-category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .category-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: var(--accent);
+        }
+        
+        .category-card h6 {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .category-card .badge {
+            background-color: var(--accent);
+            font-weight: 500;
+        }
+        
+        .form-tab {
+            display: none;
+        }
+        
+        .form-tab.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .step-indicator {
+                margin-bottom: 1.5rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+            
+            .job-category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-hand-holding-usd me-2"></i>EarnBuddy
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="me-3 d-none d-md-block">Already a member?</span>
+                <a href="login_poster.html" class="btn btn-outline-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold mb-3">Join EarnBuddy Today</h1>
+                    <p class="lead text-muted">Connect with opportunities or find the perfect candidate </p>
+                </div>
+
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step active">1</div>
+                    <div class="step">2</div>
+                    <div class="step">3</div>
+                    <div class="step-line"></div>
+                    <div class="progress-line"></div>
+                </div>
+
+                <!-- User Type Selection -->
+                <div class="mb-5">
+                    <h4 class="mb-4 text-center">I am a...</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card user-type-card active h-100" onclick="showForm('job-poster')">
+                                <div class="card-header text-center">
+                                    <i class="fas fa-briefcase me-2"></i>Job Poster
+                                </div>
+                                <div class="card-body text-center">
+                                    <p>Hiring talented individuals for your projects or company</p>
+                                    <ul class="text-start">
+                                        <li>Post jobs and find candidates</li>
+                                        <li>Manage applications</li>
+                                        <li>Verify job seeker profiles</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card user-type-card  h-100" onclick="showForm('job-seeker')">
+                                <div class="card-header text-center">
+                                    <i class="fas fa-user-graduate me-2"></i>Job Seeker
+                                </div>
+                                <a href="SignUp_jobseeker.html" style="text-decoration: none; color: black;">
+                                <div class="card-body text-center">
+                                    
+                                    <p>Looking for part-time, freelance or full-time opportunities</p>
+                                    <ul class="text-start">
+                                        <li>Find jobs matching your skills</li>
+                                        <li>Connect with employers</li>
+                                        <li>Build your professional profile</li>
+                                    </ul>
+                                </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Job Poster Form -->
+                <div class="form-section form-tab active" >
+                    <h3 class="mb-4"><i class="fas fa-briefcase me-2 text-primary"></i>Job Poster Registration</h3>
+                    
+                    <form action="index.html" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="companyName" class="form-label">Company/Organization Name</label>
+                                <input type="text" class="form-control" id="companyName" placeholder="Enter company name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="posterEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="posterEmail" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="posterPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="posterPassword" placeholder="Create a password" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="posterConfirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="posterConfirmPassword" placeholder="Confirm your password" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="contactPerson" class="form-label">Contact Person</label>
+                                <input type="text" class="form-control" id="contactPerson" placeholder="Contact person name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="contactPhone" class="form-label">Contact Phone</label>
+                                <input type="tel" class="form-control" id="contactPhone" placeholder="Contact phone number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="businessType" class="form-label">Type of Business</label>
+                            <input type="text" class="form-control" id="businessType" placeholder="e.g., Retail, Hospitality, IT Services">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="businessLocation" class="form-label">Business Location</label>
+                            <select class="form-select" id="businessLocation" required>
+                                <option value="" disabled selected>Select your location</option>
+                                <option value="chennai" selected>Chennai</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Job Categories</label>
+                            <p class="text-muted">Select the categories you will be posting jobs in:</p>
+                            
+                            <div class="job-category-grid">
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">1</span>
+                                    <h6>Xerox & Printing Shop Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category1">
+                                        <label class="form-check-label" for="category1">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">2</span>
+                                    <h6>Hotel & Restaurant Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category2">
+                                        <label class="form-check-label" for="category2">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">3</span>
+                                    <h6>Supermarket / Grocery Store Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category3">
+                                        <label class="form-check-label" for="category3">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">4</span>
+                                    <h6>Delivery Helper / Courier Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category4">
+                                        <label class="form-check-label" for="category4">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">5</span>
+                                    <h6>Bookstore / Stationery Shop Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category5">
+                                        <label class="form-check-label" for="category5">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">6</span>
+                                    <h6>Cleaning & Maintenance Staff</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category6">
+                                        <label class="form-check-label" for="category6">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">7</span>
+                                    <h6>Event & Decoration Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category7">
+                                        <label class="form-check-label" for="category7">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">8</span>
+                                    <h6>Tailoring / Boutique Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category8">
+                                        <label class="form-check-label" for="category8">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">9</span>
+                                    <h6>Beauty Parlour / Salon Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category9">
+                                        <label class="form-check-label" for="category9">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">10</span>
+                                    <h6>Hardware / Electrical Shop Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category10">
+                                        <label class="form-check-label" for="category10">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">11</span>
+                                    <h6>Juice / Tea Stall Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category11">
+                                        <label class="form-check-label" for="category11">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">12</span>
+                                    <h6>Pet Care / Veterinary Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category12">
+                                        <label class="form-check-label" for="category12">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">13</span>
+                                    <h6>Pharmacy / Medical Shop Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category13">
+                                        <label class="form-check-label" for="category13">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">14</span>
+                                    <h6>Photography / Studio Assistant</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category14">
+                                        <label class="form-check-label" for="category14">Select this category</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <span class="badge rounded-pill bg-primary mb-2">15</span>
+                                    <h6>Computer / Mobile Service Shop Helper</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="category15">
+                                        <label class="form-check-label" for="category15">Select this category</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- KYC Verification Section -->
+                        <div class="kyc-section">
+                            <h5><i class="fas fa-id-card me-2 text-primary"></i>Business Verification</h5>
+                            <p class="text-muted">For security and trust, we require business verification</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessIdType" class="form-label">Business ID Type</label>
+                                    <select class="form-select" id="businessIdType" required>
+                                        <option value="" disabled selected>Select ID type</option>
+                                        <option value="gst">GST Certificate</option>
+                                        <option value="trade">Trade License</option>
+                                        <option value="incorporation">Incorporation Certificate</option>
+                                        <option value="udhyam">Udyam Registration</option>
+                                        <option value="other">Other Business ID</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="businessIdNumber" class="form-label">ID Number</label>
+                                    <input type="text" class="form-control" id="businessIdNumber" placeholder="Enter ID number" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="idProofUpload" class="form-label">Upload Business ID Proof</label>
+                                <input class="form-control" type="file" id="idProofUpload" required>
+                                <div class="form-text">Upload a clear photo of your business ID (max 2MB)</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="addressProof" class="form-label">Business Address Proof</label>
+                                <input class="form-control" type="file" id="addressProof" required>
+                                <div class="form-text">Upload a utility bill or lease agreement (max 2MB)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="posterTerms" required>
+                            <label class="form-check-label" for="posterTerms">
+                                I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Create Business Account</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Job Seeker Form
+                <div class="form-section form-tab " id="job-seeker-form">
+                    <h3 class="mb-4"><i class="fas fa-user-graduate me-2 text-primary"></i>Job Seeker Registration</h3>
+                    
+                    <form action="index.html" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Create a password" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Location</label>
+                                <select class="form-select" id="location" required>
+                                    <option value="" disabled selected>Select your location</option>
+                                    <option value="chennai" selected>Chennai</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Education Category</label>
+                            <div class="d-flex flex-wrap gap-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="education" id="school" checked>
+                                    <label class="form-check-label" for="school">
+                                        School Student
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="education" id="college">
+                                    <label class="form-check-label" for="college">
+                                        College Student
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="education" id="institute">
+                                    <label class="form-check-label" for="institute">
+                                        Institute Student
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="education" id="graduate">
+                                    <label class="form-check-label" for="graduate">
+                                        Graduate
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="education" id="graduate">
+                                    <label class="form-check-label" for="graduate">
+                                        Others
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Skills</label>
+                            <textarea class="form-control" id="skills" rows="2" placeholder="List your skills (separated by commas)"></textarea>
+                        </div>
+                        
+                        <!- KYC Verification Section -->
+                        <!-- <div class="kyc-section">
+                            <h5><i class="fas fa-id-card me-2 text-primary"></i>KYC Verification</h5>
+                            <p class="text-muted">For your security and to build trust, we require identity verification</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="idType" class="form-label">ID Type</label>
+                                    <select class="form-select" id="idType" required>
+                                        <option value="" disabled selected>Select ID type</option>
+                                        <option value="aadhaar">Aadhaar Card</option>
+                                        <option value="pan">PAN Card</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="voter">Voter ID</option>
+                                        <option value="driving">Driving License</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="idNumber" class="form-label">ID Number</label>
+                                    <input type="text" class="form-control" id="idNumber" placeholder="Enter ID number" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="idUpload" class="form-label">Upload ID Proof</label>
+                                <input class="form-control" type="file" id="idUpload" required>
+                                <div class="form-text">Upload a clear photo of your ID (max 2MB)</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="selfie" class="form-label">Selfie with ID</label>
+                                <input class="form-control" type="file" id="selfie" required>
+                                <div class="form-text">Upload a selfie holding your ID (max 2MB)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Create Account</a></button>
+                        </div>
+                    </form>
+                </div>  -->
+
+                
+                <!-- Login Prompt -->
+                <div class="login-prompt">
+                    <p class="mb-0">Already have an account? <a href="login_poster.html" class="fw-bold">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <footer class="container">
+        <p>&copy; 2025EarnBuddy. All rights reserved.</p>
+        <p class="mb-0">Connecting  students and professionals with opportunities</p>
+    </footer>
+    
+    
+</body>
+</html>

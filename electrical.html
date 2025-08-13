@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Electricals & Hardware Jobs</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: o;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border: none;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .job-card .card-header {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+        }
+        
+        .shop-name {
+            color: var(--secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .shop-name:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .badge-custom {
+            background: var(--secondary);
+            font-weight: normal;
+        }
+        
+        .btn-apply {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-apply:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+        }
+        
+        .job-icon {
+            background: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .job-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .distance-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .gender-icon {
+            font-size: 1.2rem;
+            margin-right: 5px;
+        }
+        
+        .duty-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .duty-item i {
+            color: var(--secondary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-section .col-md-3 {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header text-center">
+            <h1><i class="fas fa-bolt me-2"></i> Part-Time Electricals & Hardware Jobs</h1>
+            <p class="lead">Find flexible part-time opportunities at electrical and hardware stores across Chennai</p>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h5><i class="fas fa-venus-mars me-2"></i>Gender Preference</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="gender" id="allGender" checked>
+                        <label class="form-check-label" for="allGender">
+                            <i class="fas fa-venus-mars gender-icon"></i> All Genders
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="gender" id="male">
+                        <label class="form-check-label" for="male">
+                            <i class="fas fa-mars gender-icon"></i> Male Only
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="gender" id="female">
+                        <label class="form-check-label" for="female">
+                            <i class="fas fa-venus gender-icon"></i> Female Only
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h5><i class="fas fa-location-dot me-2"></i>Maximum Distance</h5>
+                    <select class="form-select">
+                        <option selected>Any distance</option>
+                        <option>Within 2 km</option>
+                        <option>Within 5 km</option>
+                        <option>Within 10 km</option>
+                        <option>Within 15 km</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3 mb-3 mb-md-0">
+                    <h5><i class="fas fa-clock me-2"></i>Shift Timing</h5>
+                    <select class="form-select">
+                        <option selected>Any shift</option>
+                        <option>Morning (7am-12pm)</option>
+                        <option>Afternoon (12pm-5pm)</option>
+                        <option>Evening (5pm-9pm)</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3">
+                    <h5><i class="fas fa-indian-rupee-sign me-2"></i>Daily Pay Range</h5>
+                    <select class="form-select">
+                        <option selected>Any pay</option>
+                        <option>₹300 - ₹400</option>
+                        <option>₹400 - ₹500</option>
+                        <option>₹500 - ₹600</option>
+                        <option>₹600+</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Job Cards Grid -->
+        <h3 class="mb-4">Available Positions <span class="badge bg-primary">12 Jobs</span></h3>
+        
+        <div class="row g-4">
+            <!-- Job Card 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <span>Vijay Electricals & Hardware</span>
+                            <span class="badge bg-success">Morning Shift</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="distance-badge">3.2 km away</div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <div>
+                                <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                                <small>T. Nagar (North Usman Road)</small>
+                            </div>
+                            <span class="badge bg-warning text-dark">Male/Female</span>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-clock text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Shift Timing</h6>
+                                <p class="mb-0">4 hrs (Morning or Afternoon)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-rupee-sign text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Daily Pay</h6>
+                                <p class="mb-0">₹350 - ₹600 per day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6>Responsibilities:</h6>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Pack goods & assist with product selection</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Basic billing operations</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Carry items to customer vehicles</span>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-apply mt-3" data-bs-toggle="modal" data-bs-target="#shopModal1">
+                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Card 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <span>Sri Ganesh Electricals</span>
+                            <span class="badge bg-info">Peak Hours</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="distance-badge">5.8 km away</div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <div>
+                                <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                                <small>Mylapore</small>
+                            </div>
+                            <span class="badge bg-warning text-dark">Male Only</span>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-clock text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Shift Timing</h6>
+                                <p class="mb-0">3-4 hrs (10:00–14:00)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-rupee-sign text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Daily Pay</h6>
+                                <p class="mb-0">₹300 - ₹550 per day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6>Responsibilities:</h6>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Arrange shelves and products</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Handle cables & small tools</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Manage cash counter when needed</span>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-apply mt-3" data-bs-toggle="modal" data-bs-target="#shopModal2">
+                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Card 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <span>Adyar Hardware Mart</span>
+                            <span class="badge bg-success">Half Day</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="distance-badge">2.1 km away</div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <div>
+                                <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                                <small>Adyar</small>
+                            </div>
+                            <span class="badge bg-warning text-dark">Female Only</span>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-clock text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Shift Timing</h6>
+                                <p class="mb-0">4-5 hrs (Flexible half-day)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="job-detail">
+                            <div class="job-icon">
+                                <i class="fas fa-rupee-sign text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Daily Pay</h6>
+                                <p class="mb-0">₹350 - ₹650 per day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6>Responsibilities:</h6>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Regular stock checks</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Assist customers with inquiries</span>
+                            </div>
+                            <div class="duty-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Unload delivery shipments</span>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-apply mt-3" data-bs-toggle="modal" data-bs-target="#shopModal3">
+                            <i class="fas fa-paper-plane me-2"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional job cards would go here -->
+            
+        </div>
+        
+        <!-- Shop Modals -->
+        <!-- Modal 1 -->
+        <div class="modal fade" id="shopModal1" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Vijay Electricals & Hardware - Job Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <h5><i class="fas fa-store me-2"></i>Shop Information</h5>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-user-tie me-2"></i>
+                                            <strong>Owner:</strong> Mr. Vijay Kumar
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            <strong>Location:</strong> 24 North Usman Road, T. Nagar, Chennai
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-phone me-2"></i>
+                                            <strong>Contact:</strong> +91 98765 43210
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-clock me-2"></i>
+                                            <strong>Shop Hours:</strong> 9:00 AM - 8:30 PM
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h5><i class="fas fa-user me-2"></i>Owner Profile</h5>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                            <i class="fas fa-user-tie fa-2x text-primary"></i>
+                                        </div>
+                                        <div class="ms-3">
+                                            <h6 class="mb-1">Mr. Vijay Kumar</h6>
+                                            <p class="mb-0">Owner since 2010</p>
+                                            <p class="mb-0"><i class="fas fa-star text-warning"></i> 4.7/5 (86 reviews)</p>
+                                        </div>
+                                    </div>
+                                    <p class="mt-3">With over 12 years in the electrical business, Mr. Kumar specializes in residential electrical solutions. His shop is known for quality products and customer service.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <h5><i class="fas fa-briefcase me-2"></i>Position Details</h5>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-venus-mars me-2"></i>
+                                            <strong>Gender:</strong> Male/Female
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-clock me-2"></i>
+                                            <strong>Shift:</strong> 4 hrs (Morning or Afternoon)
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-rupee-sign me-2"></i>
+                                            <strong>Daily Pay:</strong> ₹350 - ₹600
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-calendar me-2"></i>
+                                            <strong>Days:</strong> 6 days/week (Sunday off)
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-walking me-2"></i>
+                                            <strong>Distance:</strong> 3.2 km from your location
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h5><i class="fas fa-tasks me-2"></i>Responsibilities</h5>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Pack goods & assist with product selection
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Handle basic billing operations
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Carry purchased items to customer vehicles
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Maintain store cleanliness
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <h5><i class="fas fa-file-alt me-2"></i>Requirements</h5>
+                                    <ul>
+                                        <li>Basic math skills for billing</li>
+                                        <li>Good communication skills</li>
+                                        <li>Ability to lift up to 15kg</li>
+                                        <li>No prior experience required</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional modals would go here -->
+        
+        <!-- footer -->
+    <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

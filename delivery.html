@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Parcel & Delivery Jobs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #858796;
+            --success: #1cc88a;
+            --info: #36b9cc;
+            --warning: #f6c23e;
+            --danger: #e74a3b;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+            --delivery-blue: #2c5cc5;
+            --delivery-green: #28a745;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+       
+        
+        .job-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            height: 100%;
+            background: white;
+            position: relative;
+            border-top: 4px solid var(--delivery-blue);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .job-header {
+            background: linear-gradient(135deg, var(--delivery-blue), #1a4399);
+            color: white;
+            padding: 18px 15px;
+        }
+        
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+        
+        .owner-name {
+            font-size: 0.95rem;
+            opacity: 0.92;
+        }
+        
+        .job-body {
+            padding: 20px;
+        }
+        
+        .job-detail {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .job-detail i {
+            width: 24px;
+            color: var(--delivery-blue);
+            margin-right: 12px;
+            margin-top: 3px;
+            font-size: 18px;
+        }
+        
+        .apply-btn {
+            background: linear-gradient(135deg, var(--delivery-green), #1e7e34);
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .apply-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        
+        .profile-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 15px;
+        }
+        
+        .profile-modal:target {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            transform: translateY(-60px);
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-modal:target .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--delivery-blue), #1a4399);
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 32px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .close-modal:hover {
+            opacity: 1;
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin: -75px auto 25px;
+            background: linear-gradient(135deg, #e0e7ff, #d1e7ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: var(--delivery-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-detail {
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .profile-label {
+            font-weight: 700;
+            color: var(--dark);
+            min-width: 150px;
+            display: inline-block;
+            color: var(--delivery-blue);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 12px;
+            margin: 35px 0 25px;
+            color: var(--delivery-blue);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--delivery-blue), var(--delivery-green));
+            border-radius: 2px;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border-top: 4px solid var(--delivery-green);
+        }
+        
+        .filter-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-title i {
+            margin-right: 10px;
+            color: var(--delivery-blue);
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .distance-filter {
+            display: flex;
+            align-items: center;
+        }
+        
+        .distance-slider {
+            flex-grow: 1;
+            margin: 0 15px;
+        }
+        
+        .distance-value {
+            min-width: 45px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--delivery-blue);
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a2c52, #2c5cc5);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        
+        
+        .job-badge {
+            background: var(--delivery-green);
+            color: white;
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-weight: 600;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(51, 58, 73, 0.85), rgba(38, 40, 44, 0.9)), url('Images/delivery.avif') center/cover;
+            padding: 80px 0;
+            color: white;
+            border-bottom: 5px solid var(--delivery-green);
+            height: 400px;
+        }
+        
+        
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.35rem;
+            opacity: 0.92;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 6px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border-top: 4px solid var(--delivery-green);
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--delivery-blue);
+            margin: 15px 0;
+        }
+        
+        .stats-label {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+        
+        .stats-icon {
+            font-size: 2.5rem;
+            color: var(--delivery-green);
+        }
+        
+        .job-type-tag {
+            display: inline-block;
+            background: rgba(40, 167, 69, 0.15);
+            color: var(--delivery-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .distance-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(44, 92, 197, 0.1);
+            color: var(--delivery-blue);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .distance-indicator i {
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .profile-label {
+                min-width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5 text-center">
+        <div class="container py-4">
+            <h1 class="hero-title mb-4">Find Parcel & Delivery Jobs Near You</h1>
+            <p class="hero-subtitle">Earn daily income with flexible delivery shifts. Join hundreds of delivery partners working with local businesses.</p>
+            
+            <div class="search-box">
+                <form class="row g-2">
+                    <div class="col-md-5">
+                        <input type="text" class="form-control form-control-lg" placeholder="Area or Location">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select form-select-lg">
+                            <option>All Job Types</option>
+                            <option>Parcel Delivery</option>
+                            <option>Food Delivery</option>
+                            <option>Grocery Delivery</option>
+                            <option>Courier Service</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-light btn-lg w-100" type="submit" style="background: white; color: var(--delivery-blue); font-weight: 600;">
+                            <i class="fas fa-search me-1"></i> Find Jobs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="fas fa-briefcase stats-icon"></i>
+                        <div class="stats-number">850+</div>
+                        <div class="stats-label">Active Jobs</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="fas fa-users stats-icon"></i>
+                        <div class="stats-number">1,200+</div>
+                        <div class="stats-label">Delivery Partners</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="fas fa-store stats-icon"></i>
+                        <div class="stats-number">650+</div>
+                        <div class="stats-label">Local Businesses</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="fas fa-rupee-sign stats-icon"></i>
+                        <div class="stats-number">₹2.5Cr+</div>
+                        <div class="stats-label">Earned Monthly</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Filters Section -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-section sticky-top" style="top: 20px;">
+                    <h4 class="filter-title"><i class="fas fa-filter me-2"></i>Job Filters</h4>
+                    
+                    <div class="filter-group">
+                        <h6><i class="fas fa-venus-mars me-2"></i>Gender Preference</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="genderAny" checked>
+                            <label class="form-check-label" for="genderAny">Any Gender</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="genderMale">
+                            <label class="form-check-label" for="genderMale">Male Only</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gender" id="genderFemale">
+                            <label class="form-check-label" for="genderFemale">Female Only</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h6><i class="fas fa-map-marker-alt me-2"></i>Distance from You</h6>
+                        <div class="distance-filter">
+                            <span>0 km</span>
+                            <input type="range" class="form-range distance-slider" min="0" max="20" value="8">
+                            <span class="distance-value">8 km</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h6><i class="fas fa-truck me-2"></i>Delivery Types</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="parcel" checked>
+                            <label class="form-check-label" for="parcel">Parcel Delivery</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="food" checked>
+                            <label class="form-check-label" for="food">Food Delivery</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="grocery" checked>
+                            <label class="form-check-label" for="grocery">Grocery Delivery</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="courier" checked>
+                            <label class="form-check-label" for="courier">Courier Service</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h6><i class="fas fa-clock me-2"></i>Shift Timing</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="earlyMorning" checked>
+                            <label class="form-check-label" for="earlyMorning">Early Morning (4-8 AM)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="morning" checked>
+                            <label class="form-check-label" for="morning">Morning (8 AM - 12 PM)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="afternoon" checked>
+                            <label class="form-check-label" for="afternoon">Afternoon (12-4 PM)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="evening" checked>
+                            <label class="form-check-label" for="evening">Evening (4-8 PM)</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100 mt-3 py-2" style="background: var(--delivery-blue); border: none; font-size: 1.1rem;">
+                        <i class="fas fa-sync-alt me-2"></i>Apply Filters
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold" style="color: var(--delivery-blue);">Delivery Jobs Available</h2>
+                    <div>
+                        <span class="badge bg-primary py-2 px-3" style="background: var(--delivery-blue); font-size: 1.1rem;">12 Jobs Found</span>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <!-- Job Card 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹500/day</span>
+                            <div class="job-header">
+                                <a href="#profile-1" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Sri Balaji Parcel Service</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mr. Dinesh Kumar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>West Mambalam, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>8:00 AM – 11:00 AM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-truck-loading"></i>
+                                    <div>Morning parcel deliveries to nearby shops</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 3.2 km away
+                                </div>
+                                <span class="job-type-tag">Parcel Delivery</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹450/day</span>
+                            <div class="job-header">
+                                <a href="#profile-2" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Anbu Xerox & Courier</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mrs. Anbu</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>Kodambakkam, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>5:00 PM – 8:00 PM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>Document & parcel delivery within 3 km</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 1.8 km away
+                                </div>
+                                <span class="job-type-tag">Courier Service</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹500/day</span>
+                            <div class="job-header">
+                                <a href="#profile-3" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Madhu Messengers</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mr. Madhavan</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>Mylapore, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>10:00 AM – 1:00 PM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <div>Grocery & small parcel delivery</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 5.5 km away
+                                </div>
+                                <span class="job-type-tag">Multi-Purpose</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 4 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹450/day</span>
+                            <div class="job-header">
+                                <a href="#profile-4" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Siva Store Delivery Unit</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mr. Siva</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>Saidapet, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>4:00 PM – 7:00 PM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-utensils"></i>
+                                    <div>Local food and vegetable delivery</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 4.1 km away
+                                </div>
+                                <span class="job-type-tag">Food Delivery</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 5 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹500/day</span>
+                            <div class="job-header">
+                                <a href="#profile-5" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Selvam Courier Point</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mr. Selvam</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>Ashok Nagar, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>9:00 AM – 12:00 PM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-box-open"></i>
+                                    <div>Small parcel dispatches to nearby areas</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 2.3 km away
+                                </div>
+                                <span class="job-type-tag">Courier Service</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 6 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-card">
+                            <span class="job-badge">₹450/day</span>
+                            <div class="job-header">
+                                <a href="#profile-6" class="text-white text-decoration-none">
+                                    <h4 class="job-title">Ramesh Fruits & Vegetables</h4>
+                                </a>
+                                <p class="owner-name mb-0">Mr. Ramesh</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>Triplicane, Chennai</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div>6:30 AM – 9:30 AM</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-carrot"></i>
+                                    <div>Morning vegetable delivery to customers</div>
+                                </div>
+                                <div class="distance-indicator">
+                                    <i class="fas fa-location-arrow"></i> 6.2 km away
+                                </div>
+                                <span class="job-type-tag">Grocery Delivery</span>
+                                <button class="btn apply-btn">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Profile Modal -->
+    <div id="profile-1" class="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Owner Profile</h3>
+                <a href="#" class="close-modal">&times;</a>
+            </div>
+            <div class="modal-body">
+                <div class="profile-img">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                
+                <h3 class="text-center mb-4">Mr. Dinesh Kumar</h3>
+                <p class="text-center mb-4" style="color: var(--delivery-blue); font-weight: 500;">Owner, Sri Balaji Parcel Service</p>
+                
+                <h5 class="section-title">Job Information</h5>
+                <div class="profile-detail">
+                    <span class="profile-label">Shop Name:</span>
+                    Sri Balaji Parcel Service
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Location:</span>
+                    West Mambalam, Chennai - 600033
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Shift Timing:</span>
+                    8:00 AM – 11:00 AM (3 hours)
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Job Type:</span>
+                    Morning parcel deliveries to nearby shops
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Daily Fare:</span>
+                    ₹500 per day
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Distance:</span>
+                    3.2 km from your location
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Vehicle Required:</span>
+                    Two-wheeler with storage
+                </div>
+                
+                <h5 class="section-title">Owner Details</h5>
+                <div class="profile-detail">
+                    <span class="profile-label">Business Experience:</span>
+                    12 years in parcel services
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Gender Preference:</span>
+                    Male candidates preferred
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Contact:</span>
+                    +91 98XXXXXX45
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Rating:</span>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i> (4.9/5)
+                </div>
+                <div class="profile-detail">
+                    <span class="profile-label">Requirements:</span>
+                    Own two-wheeler, smartphone, and valid license
+                </div>
+                
+                <div class="d-grid mt-4">
+                    <button class="btn btn-primary btn-lg py-3" style="background: var(--delivery-blue); border: none; font-size: 1.2rem;">
+                        <i class="fas fa-paper-plane me-2"></i>Apply for this Delivery Job
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- footer -->
+    <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

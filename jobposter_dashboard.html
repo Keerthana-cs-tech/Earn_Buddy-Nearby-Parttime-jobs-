@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Dashboard - EarnBuddy</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cae;
+            --accent: #c44536;
+            --success: #28a745;
+            --light: #f5f7fa;
+            --dark: #2b3a4a;
+            --dash-bg: #f8f9fc;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dash-bg);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, var(--primary), #3a5a80);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .sidebar-brand {
+            padding: 20px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-brand h2 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        .sidebar-nav {
+            padding: 15px 0;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+        }
+        
+        /* Topbar */
+        .topbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        
+        .search-bar {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-bar input {
+            border-radius: 20px;
+            padding-left: 40px;
+            border: 1px solid #e3e6f0;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            color: var(--secondary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+        
+        /* Dashboard Content */
+        .dashboard-content {
+            padding: 30px;
+        }
+        
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), #3a5a80);
+            color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-text {
+            padding: 30px;
+        }
+        
+        .welcome-text h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .welcome-text p {
+            opacity: 0.9;
+        }
+        
+        .welcome-img {
+            background: url('Images/owner.jpg') center/cover;
+            height: 100%;
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 20px;
+        }
+        
+        .bg-spent {
+            background: rgba(196, 69, 54, 0.1);
+            color: var(--accent);
+        }
+        
+        .bg-savings {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        
+        .bg-hires {
+            background: rgba(74, 111, 165, 0.1);
+            color: var(--primary);
+        }
+        
+        .bg-jobs {
+            background: rgba(246, 194, 62, 0.1);
+            color: #e0a800;
+        }
+        
+        .stats-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stats-title {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+        
+        /* Chart Area */
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .chart-placeholder {
+            background: #f8f9fc;
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Hires Table */
+        .hires-table {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e3e6f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .table {
+            margin: 0;
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: var(--dark);
+            background: #f8f9fc;
+            border-top: none;
+            padding: 15px 20px;
+        }
+        
+        .table td {
+            padding: 15px 20px;
+            vertical-align: middle;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-completed {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        
+        .badge-upcoming {
+            background: rgba(74, 111, 165, 0.1);
+            color: var(--primary);
+        }
+        
+        .badge-pending {
+            background: rgba(196, 69, 54, 0.1);
+            color: var(--accent);
+        }
+        
+        /* Business Card */
+        .business-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .business-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .business-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .business-info {
+            margin-bottom: 25px;
+        }
+        
+        .business-detail {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .detail-label {
+            min-width: 150px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .savings-card {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .savings-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .savings-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .progress-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            border-radius: 5px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+            
+            .sidebar .nav-text {
+                display: none;
+            }
+            
+            .sidebar .nav-link {
+                text-align: center;
+                padding: 15px 10px;
+            }
+            
+            .sidebar .nav-link i {
+                margin-right: 0;
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .welcome-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .dashboard-content {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        .recent-hires {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .hire-card {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hire-card:last-child {
+            border-bottom: none;
+        }
+        
+        .hire-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .hire-details {
+            flex: 1;
+        }
+        
+        .hire-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .hire-job {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+        
+        .hire-amount {
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 30px;
+            padding-left: 20px;
+            border-left: 2px solid var(--primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content {
+            background: #f8f9fc;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <h2><i class="fas fa-briefcase me-2"></i> EarnBuddy Biz</h2>
+            </div>
+            <div class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <i class="fas fa-home"></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-plus-circle"></i>
+                            <span class="nav-text">Post a Job</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span class="nav-text">My Hires</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-wallet"></i>
+                            <span class="nav-text">Payments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="nav-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-store"></i>
+                            <span class="nav-text">My Business</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span class="nav-text">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="form-control" placeholder="Search hires, jobs...">
+                </div>
+                <div class="user-info">
+                    <div class="notifications me-3">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge bg-danger">5</span>
+                    </div>
+                    <div class="user-name">Rajesh Kumar</div>
+                    <div class="user-img">RK</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Welcome Card -->
+                <div class="welcome-card">
+                    <div class="row g-0">
+                        <div class="col-md-8">
+                            <div class="welcome-text">
+                                <h1>Welcome back, Rajesh!</h1>
+                                <p>You've hired 24 workers and saved ₹8,200 this month. Great job optimizing your staffing costs!</p>
+                                <button class="btn btn-light mt-3">Post New Job</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="welcome-img"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="stats-icon bg-spent">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div>
+                                    <div class="stats-number">₹24,800</div>
+                                    <div class="stats-title">Total Spent</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="stats-icon bg-savings">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div>
+                                    <div class="stats-number">₹8,200</div>
+                                    <div class="stats-title">Total Savings</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="stats-icon bg-hires">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <div class="stats-number">24</div>
+                                    <div class="stats-title">Workers Hired</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="stats-icon bg-jobs">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div>
+                                    <div class="stats-number">18</div>
+                                    <div class="stats-title">Jobs Posted</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Business Info -->
+                <div class="row mt-4">
+                    <div class="col-lg-8">
+                        <!-- Financial Chart -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Staffing Costs Analysis</h3>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-secondary">Month</button>
+                                    <button class="btn btn-sm btn-primary ms-2">Quarter</button>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <div>
+                                    <i class="fas fa-chart-pie fa-3x mb-3"></i>
+                                    <p>Staffing costs visualization</p>
+                                    <p class="small">(Requires JavaScript for interactive charts)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Hires -->
+                        <div class="hires-table">
+                            <div class="table-header">
+                                <h3>Recent Hires</h3>
+                                <a href="#" class="btn btn-sm btn-link">View All</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Worker</th>
+                                            <th>Position</th>
+                                            <th>Date</th>
+                                            <th>Cost</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Vikram Singh</td>
+                                            <td>Retail Assistant</td>
+                                            <td>15 Oct 2023</td>
+                                            <td>₹420</td>
+                                            <td><span class="status-badge badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Priya Sharma</td>
+                                            <td>Cashier Support</td>
+                                            <td>14 Oct 2023</td>
+                                            <td>₹400</td>
+                                            <td><span class="status-badge badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Arun Kumar</td>
+                                            <td>Warehouse Helper</td>
+                                            <td>12 Oct 2023</td>
+                                            <td>₹500</td>
+                                            <td><span class="status-badge badge-completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Meena Patel</td>
+                                            <td>Delivery Assistant</td>
+                                            <td>18 Oct 2023</td>
+                                            <td>₹450</td>
+                                            <td><span class="status-badge badge-upcoming">Upcoming</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Rajiv Gupta</td>
+                                            <td>Event Staff</td>
+                                            <td>20 Oct 2023</td>
+                                            <td>₹600</td>
+                                            <td><span class="status-badge badge-pending">Pending</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Card -->
+                    <div class="col-lg-4">
+                        <div class="business-card">
+                            <div class="business-header">
+                                <div class="business-img">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <h3>Sri Krishna Supermarket</h3>
+                                <p class="text-muted">West Mambalam, Chennai</p>
+                            </div>
+                            
+                            <div class="savings-card">
+                                <div class="savings-number">₹8,200</div>
+                                <div class="savings-label">Total Savings This Month</div>
+                                <p class="small mb-0">Compared to full-time staffing costs</p>
+                            </div>
+                            
+                            <div class="business-info">
+                                <h5 class="mb-3">Recent Hiring Activity</h5>
+                                
+                                <div class="recent-hires">
+                                    <div class="hire-card">
+                                        <div class="hire-avatar">VS</div>
+                                        <div class="hire-details">
+                                            <div class="hire-name">Vikram Singh</div>
+                                            <div class="hire-job">Retail Assistant - 15 Oct</div>
+                                        </div>
+                                        <div class="hire-amount">₹420</div>
+                                    </div>
+                                    <div class="hire-card">
+                                        <div class="hire-avatar">PS</div>
+                                        <div class="hire-details">
+                                            <div class="hire-name">Priya Sharma</div>
+                                            <div class="hire-job">Cashier - 14 Oct</div>
+                                        </div>
+                                        <div class="hire-amount">₹400</div>
+                                    </div>
+                                    <div class="hire-card">
+                                        <div class="hire-avatar">AK</div>
+                                        <div class="hire-details">
+                                            <div class="hire-name">Arun Kumar</div>
+                                            <div class="hire-job">Warehouse - 12 Oct</div>
+                                        </div>
+                                        <div class="hire-amount">₹500</div>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="mt-4 mb-3">Hiring Timeline</h5>
+                                
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">Today</div>
+                                        <div class="timeline-content">
+                                            <strong>Posted 2 new jobs:</strong> Delivery Assistant & Stock Clerk
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">Yesterday</div>
+                                        <div class="timeline-content">
+                                            <strong>Hired 3 workers</strong> for weekend shifts
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-date">15 Oct</div>
+                                        <div class="timeline-content">
+                                            <strong>Saved ₹1,200</strong> with part-time staffing
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+    
+
+
+</body>
+</html>

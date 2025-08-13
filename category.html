@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Categories - EarnBuddy</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"> 
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f5ff, #e6eeff);
+            color: #333;
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            margin: 0 auto 40px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.2);
+            
+            
+        }
+        
+        .header-section h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height:95%;
+            margin:10px;
+            border: none;
+            
+            
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(67, 97, 238, 0.25);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .skills-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .skills-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .skills-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .skills-list li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .stats-badge {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            font-weight: 500;
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .stats-badge i {
+            margin-right: 7px;
+        }
+        
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: var(--dark);
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header-section p {
+                font-size: 1rem;
+            }
+            
+            .category-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .card-header {
+                font-size: 1.1rem;
+            }
+        }
+        .header-section {
+            background-image: linear-gradient(rgba(64, 82, 100, 0.9), rgba(44, 62, 80, 0.8)),url('Images/4.jpg'); 
+            background-size: cover;      
+            background-position: center; 
+            background-repeat: no-repeat;
+            color: white;                
+            padding: 40px 20px;    
+            height: 450px;       
+        }
+    </style>
+</head>
+<body>
+    <div class="header-section">
+        <button style="margin-right:100%; width: 50px;"><a href="index.html" style="text-decoration: none;"><<--</a></button>
+        <div class="container-custom">
+            
+            <h1><i class="bi bi-briefcase me-2"></i>Job Categories</h1>
+            <p >Browse through our extensive list of part-time job opportunities for students</p>
+            
+            <div class="search-container">
+                <div class="input-group">
+                    <input type="text" class="form-control form-control-lg" placeholder="Search job categories...">
+                    <button class="btn btn-light btn-lg" type="button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container-custom ">
+        <div class="category-filter">
+            <button class="filter-btn active">All Categories</button>
+            <button class="filter-btn">Retail</button>
+            <button class="filter-btn">Food Service</button>
+            <button class="filter-btn">Technical</button>
+            <button class="filter-btn">Healthcare</button>
+            <button class="filter-btn">Other</button>
+        </div>
+        
+        <div class="row">
+            <!-- Xerox & Printing -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-printer"></i>
+                        </div>
+                        Xerox & Printing Shop Assistant
+                    </div>
+                    <div class="card-body">
+                         <a href="xerox.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Help customers with photocopying, scanning, printing, and lamination. May handle basic computer work and cash.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Basic computer skills</li>
+                            <li><i class="bi bi-check-circle"></i> Customer service</li>
+                            <li><i class="bi bi-check-circle"></i> Attention to detail</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 28 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹400-500/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hotel & Restaurant -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        Hotel & Restaurant Helper
+                    </div>
+                    <div class="card-body">
+                         <a href="hotel.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Serve food, clear tables, assist in kitchen, and take orders.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Communication</li>
+                            <li><i class="bi bi-check-circle"></i> Time management</li>
+                            <li><i class="bi bi-check-circle"></i> Hygiene</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 35 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-550/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Supermarket -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-cart"></i>
+                        </div>
+                        Supermarket / Grocery Assistant
+                    </div>
+                    <div class="card-body">
+                         <a href="supermarket.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Stock shelves, pack goods, assist customers, handle billing.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Basic math</li>
+                            <li><i class="bi bi-check-circle"></i> Customer service</li>
+                            <li><i class="bi bi-check-circle"></i> Organization</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 42 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-500/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Delivery Helper -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        Delivery Helper / Courier Assistant
+                    </div>
+                    <div class="card-body">
+                         <a href="delivery.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Deliver food, groceries, or parcels locally.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Navigation skills</li>
+                            <li><i class="bi bi-check-circle"></i> Punctuality</li>
+                            <li><i class="bi bi-check-circle"></i> Fitness</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 31 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹500-600/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bookstore -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-journal-bookmark"></i>
+                        </div>
+                        Bookstore / Stationery Shop Helper
+                    </div>
+                    <div class="card-body">
+                         <a href="bookstore.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Arrange books, assist customers, handle billing.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Literacy</li>
+                            <li><i class="bi bi-check-circle"></i> Product knowledge</li>
+                            <li><i class="bi bi-check-circle"></i> Politeness</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 18 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹400-450/day
+                            </span>
+                        </div>
+                         </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cleaning Staff -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-bucket"></i>
+                        </div>
+                        Cleaning & Maintenance Staff
+                    </div>
+                    <div class="card-body">
+                        <a href="cleaning.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Maintain cleanliness in shops, offices, or work areas.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Physical stamina</li>
+                            <li><i class="bi bi-check-circle"></i> Discipline</li>
+                            <li><i class="bi bi-check-circle"></i> Hygiene</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 22 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-500/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Helper -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-balloon"></i>
+                        </div>
+                        Event & Decoration Helper
+                    </div>
+                    <div class="card-body">
+                        <a href="eventdecoration.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Assist in setting up decorations and arrangements for events.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Creativity</li>
+                            <li><i class="bi bi-check-circle"></i> Teamwork</li>
+                            <li><i class="bi bi-check-circle"></i> Time management</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 14 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹500-600/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tailoring Assistant -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-scissors"></i>
+                        </div>
+                        Tailoring / Boutique Assistant
+                    </div>
+                    <div class="card-body">
+                        <a href="tailor.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Help in measurements, cloth cutting, organizing materials.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Neatness</li>
+                            <li><i class="bi bi-check-circle"></i> Sewing knowledge</li>
+                            <li><i class="bi bi-check-circle"></i> Customer service</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 19 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹400-500/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beauty Parlour -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-scissors"></i>
+                        </div>
+                        Beauty Parlour / Salon Assistant
+                    </div>
+                    <div class="card-body">
+                        <a href="beautyparlour.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Prepare clients, clean tools, manage appointments.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Grooming knowledge</li>
+                            <li><i class="bi bi-check-circle"></i> Organization</li>
+                            <li><i class="bi bi-check-circle"></i> Politeness</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 26 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-550/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hardware Shop -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        Hardware / Electrical Shop Helper
+                    </div>
+                    <div class="card-body">
+                        <a href="electrical.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Assist customers, pack goods, maintain stock.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Product knowledge</li>
+                            <li><i class="bi bi-check-circle"></i> Physical stamina</li>
+                            <li><i class="bi bi-check-circle"></i> Customer service</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 15 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-500/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Juice Stall -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-cup-straw"></i>
+                        </div>
+                        Juice / Tea Stall Assistant
+                    </div>
+                    <div class="card-body">
+                        <a href="teashop.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Prepare and serve drinks, maintain cleanliness.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Hygiene</li>
+                            <li><i class="bi bi-check-circle"></i> Speed</li>
+                            <li><i class="bi bi-check-circle"></i> Basic food handling</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 32 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹400-450/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pet Care -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card ">
+                    <div class="card-header">
+                        <div class="category-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        Pet Care / Veterinary Assistant
+                    </div>
+                    <div class="card-body">
+                        <a href="pets.html" class="link-underline-light">
+                        <h5 class="card-title"><i class="bi bi-journal-text"></i>Description</h5>
+                        <p>Feed, groom, and care for pets in shops or clinics.</p>
+                        
+                        <h5 class="card-title"><i class="bi bi-tools"></i>Skills Required</h5>
+                        <ul class="skills-list">
+                            <li><i class="bi bi-check-circle"></i> Love for animals</li>
+                            <li><i class="bi bi-check-circle"></i> Patience</li>
+                            <li><i class="bi bi-check-circle"></i> Responsibility</li>
+                        </ul>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <span class="stats-badge">
+                                <i class="bi bi-geo-alt"></i> 12 shops nearby
+                            </span>
+                            <span class="stats-badge">
+                                <i class="bi bi-currency-rupee"></i> ₹450-550/day
+                            </span>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- Computer Service -->
+             
+            
+            </div>
+        </div>
+    </div>
+
+
+    <!-- footer -->
+     <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+
+    
+</body>
+</html>

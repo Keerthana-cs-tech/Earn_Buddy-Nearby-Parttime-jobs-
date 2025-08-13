@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Cleaning Jobs</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #2f86a1;
+            --clean: #2f80bd;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        
+        }
+        
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('Images/cleaning.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 30px 30px;
+            height: 450px;
+            margin-top: 0;
+        }
+        
+        .filter-card {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border: none;
+        }
+        
+        .job-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            background-color: white;
+            border-top: 4px solid var(--clean);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .job-header {
+            background: linear-gradient(120deg, #233676, #264584);
+            color: white;
+            padding: 1.2rem 1.5rem;
+        }
+        
+        .job-body {
+            padding: 1.5rem;
+        }
+        
+        .badge-custom {
+            background-color: #d1f2eb;
+            color: #386dad;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+        }
+        
+        .owner-link {
+            color: #3d85c5;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .owner-link:hover {
+            color: #2b5d89;
+            text-decoration: underline;
+        }
+        
+        .owner-details {
+            background-color: rgba(209, 242, 235, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--clean);
+        }
+        
+        .btn-apply {
+            background: linear-gradient(120deg, #256491, #3274aa);
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-apply:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(33, 95, 146, 0.4);
+        }
+        
+        .distance-indicator {
+            background-color: #e0f7fa;
+            color: #00838f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #d1f2eb;
+            border-radius: 12px;
+            color: #366092;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .gender-section {
+            background: linear-gradient(120deg, #f8f9fa, #e9ecef);
+            padding: 4rem 0;
+            border-radius: 30px;
+            margin: 4rem 0;
+        }
+        
+        .gender-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .gender-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gender-header {
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .female-header {
+            background: linear-gradient(120deg, #ff6b6b, #ff8e8e);
+        }
+        
+        .male-header {
+            background: linear-gradient(120deg, #4361ee, #4895ef);
+        }
+        
+        .gender-body {
+            padding: 1.5rem;
+            background-color: white;
+        }
+        
+        .job-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .job-item:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: #2b2d42;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #27547d;
+            border-radius: 2px;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 2;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stats-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #3a7eba;
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2b2d42;
+        }
+        
+        .stats-label {
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .job-type {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #23518f;
+        }
+        
+        .perks-badge {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .job-card {
+                margin-bottom: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Cleaning Jobs near you</h1>
+            <p class="lead mb-4">Morning part-time opportunities with flexible hours and daily pay</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <div class="w-50 w-md-100">
+                    <input type="text" class="form-control form-control-lg" placeholder="Enter your location in Chennai">
+                </div>
+                <button class="btn btn-light btn-lg px-4">
+                    <i class="fas fa-search me-2"></i>Search Jobs
+                </button>
+            </div>
+            <div class="mt-4">
+                <span class="badge bg-light text-dark me-2"><i class="fas fa-clock me-1"></i> Morning Shifts</span>
+                <span class="badge bg-light text-dark me-2"><i class="fas fa-rupee-sign me-1"></i> Daily Payment</span>
+                <span class="badge bg-light text-dark"><i class="fas fa-calendar me-1"></i> Flexible Days</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="stats-number">42</div>
+                    <div class="stats-label">Shops Listed</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stats-number">120+</div>
+                    <div class="stats-label">Daily Shifts</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stats-number">₹180-₹250</div>
+                    <div class="stats-label">Avg. Daily Pay</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card">
+                    <div class="stats-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stats-number">350+</div>
+                    <div class="stats-label">Active Workers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters -->
+            <div class="col-lg-3">
+                <div class="filter-card card p-3 mb-4">
+                    <h5 class="mb-3 fw-bold">Filter Jobs</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Job Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="medical" checked>
+                            <label class="form-check-label" for="medical">Medical</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="retail" checked>
+                            <label class="form-check-label" for="retail">Retail</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="food" checked>
+                            <label class="form-check-label" for="food">Food Service</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="office">
+                            <label class="form-check-label" for="office">Office</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Gender Preference</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="male">
+                            <label class="form-check-label" for="male">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="female">
+                            <label class="form-check-label" for="female">Female</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="any" checked>
+                            <label class="form-check-label" for="any">Any Gender</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Distance</label>
+                        <select class="form-select">
+                            <option>Within 1 km</option>
+                            <option selected>Within 2 km</option>
+                            <option>Within 5 km</option>
+                            <option>Within 10 km</option>
+                            <option>Any distance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Shift Timing</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="early" checked>
+                            <label class="form-check-label" for="early">Early Morning (5-7 AM)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="morning" checked>
+                            <label class="form-check-label" for="morning">Morning (7-10 AM)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="late">
+                            <label class="form-check-label" for="late">Late Morning (10 AM-12 PM)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Pay Range (per day)</label>
+                        <div class="d-flex align-items-center">
+                            <input type="number" class="form-control me-2" placeholder="Min" value="180">
+                            <span class="mx-1">-</span>
+                            <input type="number" class="form-control ms-2" placeholder="Max" value="250">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-success w-100 mt-2">Apply Filters</button>
+                </div>
+                
+                <div class="card p-3">
+                    <h5 class="mb-3 fw-bold">Popular Areas</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-light text-dark">Mylapore</span>
+                        <span class="badge bg-light text-dark">Adyar</span>
+                        <span class="badge bg-light text-dark">T. Nagar</span>
+                        <span class="badge bg-light text-dark">Anna Nagar</span>
+                        <span class="badge bg-light text-dark">Velachery</span>
+                        <span class="badge bg-light text-dark">Egmore</span>
+                        <span class="badge bg-light text-dark">Saidapet</span>
+                        <span class="badge bg-light text-dark">Kilpauk</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="col-lg-9">
+                <h3 class="fw-bold section-title">Available Cleaning Shifts</h3>
+                
+                <!-- Job Cards -->
+                <div class="row">
+                    <!-- Job Card 1 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <span class="job-type">Medical</span>
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Vasanth Medicals</h5>
+                                    <span class="distance-indicator">1.2 km</span>
+                                </div>
+                                <p class="mb-0">Mylapore</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">7:00–10:00 AM</span>
+                                    <span class="badge-custom">₹200/day</span>
+                                </div>
+                                <p class="text-muted">Sweep and mop the shop floor, clean counters, and dispose of waste.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Owner:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner1">Mr. Vasanth Kumar</a>
+                                        </span>
+                                        <div id="owner1" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3" style="color:#00b894"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Mr. Vasanth Kumar</h6>
+                                                    <p class="mb-0 small">Owner, Vasanth Medicals</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 98765 43210</p>
+                                            <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Mylapore High Road, Chennai</p>
+                                            <p class="mb-0"><i class="fas fa-info-circle me-2"></i>Prefers punctual and detail-oriented workers</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 2 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <span class="job-type">Print Shop</span>
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Sri Murugan Xerox & Print</h5>
+                                    <span class="distance-indicator">0.8 km</span>
+                                </div>
+                                <p class="mb-0">Triplicane</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">6:30–9:30 AM</span>
+                                    <span class="badge-custom">₹180/day</span>
+                                </div>
+                                <p class="text-muted">Dust machines, clean glass doors, and wipe down workstations.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Owner:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner2">Mrs. Revathi</a>
+                                        </span>
+                                        <div id="owner2" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3" style="color:#00b894"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Mrs. Revathi</h6>
+                                                    <p class="mb-0 small">Owner, Sri Murugan Xerox</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 87654 32109</p>
+                                            <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Triplicane, Chennai</p>
+                                            <p class="mb-0"><i class="fas fa-info-circle me-2"></i>Looking for careful workers who handle equipment gently</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 3 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <span class="job-type">Grocery</span>
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">FreshMart Grocery</h5>
+                                    <span class="distance-indicator">2.1 km</span>
+                                </div>
+                                <p class="mb-0">Adyar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">8:00–11:30 AM</span>
+                                    <span class="badge-custom">₹250/day</span>
+                                </div>
+                                <p class="text-muted">Sweep aisles, clean shelves, and maintain the back storage area.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Owner:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner3">Mr. Pradeep</a>
+                                        </span>
+                                        <div id="owner3" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3" style="color:#00b894"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Mr. Pradeep</h6>
+                                                    <p class="mb-0 small">Owner, FreshMart Grocery</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 76543 21098</p>
+                                            <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Adyar Main Road, Chennai</p>
+                                            <p class="mb-0"><i class="fas fa-info-circle me-2"></i>Needs physically fit workers for stocking areas</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 4 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <span class="job-type">Food Service</span>
+                            <div class="job-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Ananda Bhavan Sweets</h5>
+                                    <span class="distance-indicator">1.5 km</span>
+                                </div>
+                                <p class="mb-0">T. Nagar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge-custom">7:30–10:30 AM</span>
+                                    <span class="badge-custom">₹220/day</span>
+                                </div>
+                                <p class="text-muted">Keep kitchen area and dining tables clean, mop floors after breakfast hours.</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <span class="d-block"><strong>Owner:</strong> 
+                                            <a class="owner-link" data-bs-toggle="collapse" href="#owner4">Mr. K. Shankar</a>
+                                        </span>
+                                        <div id="owner4" class="owner-details collapse">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-user-circle fa-2x me-3" style="color:#00b894"></i>
+                                                <div>
+                                                    <h6 class="mb-0">Mr. K. Shankar</h6>
+                                                    <p class="mb-0 small">Owner, Ananda Bhavan Sweets</p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-1"><i class="fas fa-phone me-2"></i>+91 65432 10987</p>
+                                            <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Pondy Bazaar, T. Nagar</p>
+                                            <p class="mb-0"><i class="fas fa-info-circle me-2"></i>Requires workers with food safety awareness</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gender-based Jobs Section -->
+                <section class="gender-section mt-5">
+                    <div class="container">
+                        <h2 class="text-center fw-bold mb-4">Jobs Based on Gender & Location</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="gender-card">
+                                    <div class="gender-header female-header">
+                                        <h3><i class="fas fa-female me-2"></i>Jobs for Women</h3>
+                                        <p class="mb-0">Comfortable environments with flexible timings</p>
+                                    </div>
+                                    <div class="gender-body">
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Lotus Beauty Parlour</h6>
+                                                <small class="text-muted">Saidapet</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹200/day</span>
+                                                <small class="text-muted">0.7 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Smile Dental Clinic</h6>
+                                                <small class="text-muted">Besant Nagar</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹220/day</span>
+                                                <small class="text-muted">1.1 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Elite Footwear Showroom</h6>
+                                                <small class="text-muted">Egmore</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹200/day</span>
+                                                <small class="text-muted">1.8 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Bright School Tuition Center</h6>
+                                                <small class="text-muted">Velachery</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹180/day</span>
+                                                <small class="text-muted">2.3 km</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="gender-card">
+                                    <div class="gender-header male-header">
+                                        <h3><i class="fas fa-male me-2"></i>Jobs for Men</h3>
+                                        <p class="mb-0">Physically demanding roles with good pay</p>
+                                    </div>
+                                    <div class="gender-body">
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Green Fresh Veggies</h6>
+                                                <small class="text-muted">Kilpauk</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹200/day + perks</span>
+                                                <small class="text-muted">0.9 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Royal Textiles</h6>
+                                                <small class="text-muted">Parrys Corner</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹250/day</span>
+                                                <small class="text-muted">2.5 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">Sai Xerox & Stationery</h6>
+                                                <small class="text-muted">Kodambakkam</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹180/day</span>
+                                                <small class="text-muted">1.6 km</small>
+                                            </div>
+                                        </div>
+                                        <div class="job-item">
+                                            <div>
+                                                <h6 class="mb-0">FreshMart Grocery</h6>
+                                                <small class="text-muted">Adyar</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="d-block">₹250/day</span>
+                                                <small class="text-muted">2.1 km</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- More Jobs Section -->
+                <div class="d-flex justify-content-center mt-4">
+                    <nav>
+                        <ul class="pagination">
+                            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- footer -->
+    <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

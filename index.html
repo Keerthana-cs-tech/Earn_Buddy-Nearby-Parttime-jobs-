@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnBuddy - Part-Time Job Platform for Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+   
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: #333;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+            padding: 12px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .navbar .btn {
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(42, 45, 48, 0.9), rgba(37, 41, 43, 0.8)), url('Images/main.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            height: 500px;
+        }
+        
+        .hero h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 20px auto;
+            opacity: 0.9;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-outline-light:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        .about-container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.15);
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        
+        
+        .logo-container {
+            background: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -70px auto 30px;
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.3);
+            position: relative;
+        }
+        
+        .logo-container i {
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .about-content {
+            padding: 40px;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 35px;
+            font-weight: 700;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 25px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.2);
+        }
+        
+        .card-header {
+            background: rgba(67, 97, 238, 0.05);
+            padding: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 20px;
+            color: var(--primary);
+        }
+        
+        
+        
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.2);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto 15px;
+            font-size: 32px;
+            color: var(--primary);
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            border: none;
+            height: 100%;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.15);
+        }
+        
+        .job-card-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .job-card-body {
+            padding: 20px;
+        }
+        
+        .job-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+        
+        .job-card .badge {
+            font-weight: 500;
+            padding: 7px 12px;
+            border-radius: 50px;
+        }
+        
+        .job-meta {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .job-meta i {
+            color: var(--primary);
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .salary-badge {
+            background: rgba(76, 201, 240, 0.15);
+            color: #0e7490;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+        
+        .benefits-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            border-radius: 30px;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefit-card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(67, 97, 238, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--accent);
+        }
+        
+        .category-grid {
+            position: relative;
+            overflow: hidden;
+            max-height: 500px;
+            transition: max-height 0.5s ease;
+        }
+        
+        .category-grid.expanded {
+            max-height: 2000px;
+        }
+        
+        .view-all-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .job-category-modal .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .job-category-modal .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom: none;
+        }
+        
+        .job-category-modal .modal-body {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .job-listing {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .job-listing:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(67,97,238,0.1);
+        }
+        
+        .shop-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: rgba(67,97,238,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .navbar .btn {
+                margin-top: 10px;
+                margin-left: 0;
+            }
+            
+            .category-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-wallet2 me-2"></i>EarnBuddy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#job-search">Find Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#for-business">For Business</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-light rounded-pill px-4" href="SignUp_jobseeker.html">Sign Up</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-light rounded-pill px-4" href="login_seeker.html">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Find Part-Time Jobs Near You</h1>
+            <p class="lead">EarnBuddy connects students with local businesses for flexible part-time work that fits your schedule and needs.</p>
+            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+                <a href="#job-search" class="btn btn-primary btn-lg px-4 py-3">Find Jobs</a>
+                <a href="#for-business" class="btn btn-outline-light btn-lg px-4 py-3">Business Sign Up</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- content -->
+     <div class="about-content">
+            <div class="intro-text text-center mb-5 text-muted">
+                <p class="lead">EarnBuddy is your trusted local part-time job platform that connects students with nearby businesses for flexible, daily-wage jobs. Whether you have a few hours free after class or on weekends, EarnBuddy helps you turn that time into income.</p>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">Why EarnBuddy?</div>
+                        <div class="card-body">
+                            <p>We believe every student deserves the opportunity to earn without compromising on studies. Local shops and businesses often need short-term help, and students need flexible work — EarnBuddy bridges this gap.</p>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <div class="benefit-item">
+                                        <div class="benefit-icon">
+                                            <i class="bi bi-people"></i>
+                                        </div>
+                                        <div>
+                                            <h5>For Students</h5>
+                                            <p>Find jobs that fit your schedule and skills</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                    <div class="benefit-item">
+                                        <div class="benefit-icon">
+                                            <i class="bi bi-shop"></i>
+                                        </div>
+                                        <div>
+                                            <h5>For Businesses</h5>
+                                            <p>Find reliable help when you need it</p>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    <!-- Job Categories -->
+    <section class="py-5" id="job-search">
+        <div class="container py-5">
+            <h2 class="text-center section-title">Browse Job Categories</h2>
+            <p class="text-center text-muted mb-5">Choose from popular categories to find jobs that match your skills</p>
+            
+            <div class="row g-4 category-grid">
+                <!-- Category 1: Xerox & Printing -->
+                 
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card" data-bs-toggle="modal" data-bs-target="#jobCategoryModal" data-category="xerox">
+                        <div class="category-icon">
+                            <i class="bi bi-printer"></i>
+                        </div>
+                        <h4>Xerox & Printing</h4>
+                        <p class="px-3 mb-4">Photocopying, scanning, printing</p>
+                        <div class="bg-light py-2">
+                            <a href="xerox.html" style="text-decoration: none;">
+                            <small class="text-primary fw-bold">28 Jobs Available</small></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 2: Hotel & Restaurant -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card" data-bs-toggle="modal" data-bs-target="#jobCategoryModal" data-category="hotel">
+                        <div class="category-icon">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <h4>Hotel & Restaurant</h4>
+                        <p class="px-3 mb-4">Serving, kitchen assistance</p>
+                        <div class="bg-light py-2">
+                            <a href="hotel.html" style="text-decoration: none;">
+                            <small class="text-primary fw-bold">35 Jobs Available</small></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 3: Supermarket -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card" data-bs-toggle="modal" data-bs-target="#jobCategoryModal" data-category="supermarket">
+                        <div class="category-icon">
+                            <i class="bi bi-cart"></i>
+                        </div>
+                        <h4>Supermarket</h4>
+                        <p class="px-3 mb-4">Stocking, billing, customer service</p>
+                        <div class="bg-light py-2">
+                             <a href="supermarket.html" style="text-decoration: none;">
+                            <small class="text-primary fw-bold">42 Jobs Available</small></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 4: Delivery Helper -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card" data-bs-toggle="modal" data-bs-target="#jobCategoryModal" data-category="delivery">
+                        <div class="category-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h4>Delivery Helper</h4>
+                        <p class="px-3 mb-4">Local deliveries, courier services</p>
+                        <div class="bg-light py-2">
+                             <a href="delivery.html" style="text-decoration: none;">
+                            <small class="text-primary fw-bold">31 Jobs Available</small></a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+         </div>
+            
+            <div class="view-all-btn">
+                 <a href="category.html"><button  class="btn btn-outline-primary">
+                    View All Categories 
+                </button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <h2 class="text-center section-title">Featured Jobs Near You</h2>
+            <p class="text-center text-muted mb-5">Based on your location and preferences</p>
+            
+            <div class="row">
+                <!-- Job 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="job-card">
+                        <div class="job-card-header">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Retail Assistant</h4>
+                                    <p class="mb-0">City Supermarket</p>
+                                </div>
+                                <span class="job-type">Part-Time</span>
+                            </div>
+                        </div>
+                        <div class="job-card-body">
+                            <div class="job-meta">
+                                <i class="bi bi-geo-alt"></i>
+                                <div>
+                                    <h6 class="mb-0">Location</h6>
+                                    <small>2.3km from your campus</small>
+                                </div>
+                            </div>
+                            
+                            <div class="job-meta">
+                                <i class="bi bi-clock"></i>
+                                <div>
+                                    <h6 class="mb-0">Schedule</h6>
+                                    <small>Mon-Fri, 4pm-8pm</small>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="salary-badge">₹500/day</div>
+                                <span class="badge bg-light text-dark">
+                                    <i class="bi bi-gender-male me-1"></i>Male preferred
+                                </span>
+                            </div>
+                            
+                            <div class="d-grid mt-4">
+                                <button class="btn btn-outline-primary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="job-card">
+                        <div class="job-card-header">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Coffee Barista</h4>
+                                    <p class="mb-0">Brew & Bean Cafe</p>
+                                </div>
+                                <span class="job-type">Part-Time</span>
+                            </div>
+                        </div>
+                        <div class="job-card-body">
+                            <div class="job-meta">
+                                <i class="bi bi-geo-alt"></i>
+                                <div>
+                                    <h6 class="mb-0">Location</h6>
+                                    <small>1.1km from your campus</small>
+                                </div>
+                            </div>
+                            
+                            <div class="job-meta">
+                                <i class="bi bi-clock"></i>
+                                <div>
+                                    <h6 class="mb-0">Schedule</h6>
+                                    <small>Weekends, 10am-4pm</small>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="salary-badge">₹450/day</div>
+                                <span class="badge bg-light text-dark">
+                                    <i class="bi bi-gender-female me-1"></i>Female preferred
+                                </span>
+                            </div>
+                            
+                            <div class="d-grid mt-4">
+                                <button class="btn btn-outline-primary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="job-card">
+                        <div class="job-card-header">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4>Library Assistant</h4>
+                                    <p class="mb-0">University Library</p>
+                                </div>
+                                <span class="job-type">Part-Time</span>
+                            </div>
+                        </div>
+                        <div class="job-card-body">
+                            <div class="job-meta">
+                                <i class="bi bi-geo-alt"></i>
+                                <div>
+                                    <h6 class="mb-0">Location</h6>
+                                    <small>On campus</small>
+                                </div>
+                            </div>
+                            
+                            <div class="job-meta">
+                                <i class="bi bi-clock"></i>
+                                <div>
+                                    <h6 class="mb-0">Schedule</h6>
+                                    <small>Flexible between classes</small>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="salary-badge">₹400/day</div>
+                                <span class="badge bg-light text-dark">
+                                    <i class="bi bi-people me-1"></i>Any gender
+                                </span>
+                            </div>
+                            
+                            <div class="d-grid mt-4">
+                                <button class="btn btn-outline-primary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary">View All Jobs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Business Section -->
+    <section class="py-5" id="for-business">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title text-start">For Businesses</h2>
+                    <p class="text-muted mb-4">Find reliable part-time staff for your business quickly and easily.</p>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="me-4">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="bi bi-person-plus text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Post Jobs in Minutes</h4>
+                            <p>Create job listings with flexible requirements and schedules.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="me-4">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="bi bi-search text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Find Qualified Students</h4>
+                            <p>Access a pool of motivated students with verified profiles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="me-4">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <i class="bi bi-chat-dots text-white fs-4"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Direct Communication</h4>
+                            <p>Message candidates directly through our platform.</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary btn-lg mt-3">Post a Job for Free</a>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white rounded-3 shadow">
+                        <h3 class="mb-4">Business Registration</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Business Name</label>
+                                <input type="text" class="form-control form-control-lg">
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Contact Person</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Business Type</label>
+                                <select class="form-select">
+                                    <option>Retail Store</option>
+                                    <option>Restaurant/Cafe</option>
+                                    <option>Supermarket</option>
+                                    <option>Services</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100 btn-lg">Create Business Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5 bg-light" id="about">
+        <div class="container py-5">
+            <h2 class="text-center section-title">About EarnBuddy</h2>
+            <p class="text-center text-muted mb-5">Connecting students with local businesses since 2020</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="p-4 bg-white rounded-3 shadow h-100">
+                        <h3 class="mb-4">Our Mission</h3>
+                        <p>EarnBuddy was founded with a simple mission: to help students find flexible part-time work that fits around their academic schedules while providing local businesses with reliable temporary staff.</p>
+                        
+                        <div class="d-flex align-items-center mt-4 mb-4">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">10,000+ Students</h4>
+                                <p class="mb-0">Registered on our platform</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mt-4 mb-4">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">850+ Businesses</h4>
+                                <p class="mb-0">Hiring through EarnBuddy</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="bi bi-briefcase"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0">15,000+ Jobs</h4>
+                                <p class="mb-0">Posted since our launch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white rounded-3 shadow h-100">
+                        <h3 class="mb-4">How It Works</h3>
+                        
+                        <div class="d-flex mb-4">
+                            <div class="me-4">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">1</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4>Create Your Profile</h4>
+                                <p>Students and businesses create profiles with their details and requirements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-4">
+                            <div class="me-4">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">2</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4>Find or Post Jobs</h4>
+                                <p>Businesses post job opportunities. Students search and apply for jobs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-4">
+                            <div class="me-4">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">3</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4>Connect & Communicate</h4>
+                                <p>Both parties communicate directly through our secure messaging system.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex">
+                            <div class="me-4">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">4</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4>Work & Get Paid</h4>
+                                <p>Students complete the job and get paid according to the agreement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5" id="contact">
+        <div class="container py-5">
+            <h2 class="text-center section-title">Contact Us</h2>
+            <p class="text-center text-muted mb-5">Have questions? We're here to help!</p>
+            
+            <div class="row">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <div class="card border-0 shadow">
+                        <div class="card-body p-5">
+                            <form>
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control" id="name" placeholder="Your Name">
+                                            <label for="name">Your Name</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control" id="email" placeholder="Your Email">
+                                            <label for="email">Your Email</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-floating mb-4">
+                                    <input type="text" class="form-control" id="subject" placeholder="Subject">
+                                    <label for="subject">Subject</label>
+                                </div>
+                                
+                                <div class="form-floating mb-4">
+                                    <textarea class="form-control" placeholder="Your Message" id="message" style="height: 150px"></textarea>
+                                    <label for="message">Your Message</label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card bg-primary text-white border-0 shadow h-100">
+                        <div class="card-body p-5">
+                            <h3 class="mb-4">Get In Touch</h3>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="me-4">
+                                    <i class="bi bi-geo-alt fs-3"></i>
+                                </div>
+                                <div>
+                                    <h4>Our Location</h4>
+                                    <p class="mb-0"> kk.nagar,Chennai-600001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="me-4">
+                                    <i class="bi bi-telephone fs-3"></i>
+                                </div>
+                                <div>
+                                    <h4>Call Us</h4>
+                                    <p class="mb-0">+91 98765 43210</p>
+                                    <p class="mb-0">+91 12345 67890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="me-4">
+                                    <i class="bi bi-envelope fs-3"></i>
+                                </div>
+                                <div>
+                                    <h4>Email Us</h4>
+                                    <p class="mb-0">support@earnbuddy.com</p>
+                                    <p class="mb-0">info@earnbuddy.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex">
+                                <div class="me-4">
+                                    <i class="bi bi-clock fs-3"></i>
+                                </div>
+                                <div>
+                                    <h4>Working Hours</h4>
+                                    <p class="mb-0">Monday-Friday: 9AM - 6PM</p>
+                                    <p class="mb-0">Saturday: 10AM - 4PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-4"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+                    <p>Connecting students with local businesses for flexible part-time work opportunities.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.facebook.com/"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="https://www.instagram.com/"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="https://x.com/"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="https://in.linkedin.com/"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">For Students</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Browse Jobs</a></li>
+                        <li class="mb-2"><a href="#">Student Resources</a></li>
+                        <li class="mb-2"><a href="#">Success Stories</a></li>
+                        <li class="mb-2"><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="mb-4">For Businesses</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Post a Job</a></li>
+                        <li class="mb-2"><a href="#">Business Resources</a></li>
+                        <li class="mb-2"><a href="#">Pricing</a></li>
+                        <li class="mb-2"><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5 class="mb-4">Download Our App</h5>
+                    <p>Get job alerts on the go with our mobile application</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#" class="btn btn-outline-light d-flex align-items-center">
+                            <i class="bi bi-google-play me-2"></i>
+                            <div>
+                                <small>Get it on</small>
+                                <div>Google Play</div>
+                            </div>
+                        </a>
+                        <a href="#" class="btn btn-outline-light d-flex align-items-center">
+                            <i class="bi bi-apple me-2"></i>
+                            <div>
+                                <small>Download on the</small>
+                                <div>App Store</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="mt-4 mb-4">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <small>&copy; 2023 EarnBuddy. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small>
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        <a href="#contact">Contact Us</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Job Category Modal -->
+    <div class="modal fade" id="jobCategoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCategoryTitle">Job Listings</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="jobListingsContainer">
+                        <!-- Job listings will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    
+    
+</body>
+</html>

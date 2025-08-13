@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Jobs - EarnBuddy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #858796;
+            --success: #1cc88a;
+            --info: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        
+        
+        .hero-section {
+            background: linear-gradient(120deg, #e0f7fa, #f3e5f5);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .job-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .job-header {
+            background-color: rgba(78, 115, 223, 0.1);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .job-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+        
+        .location {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        .job-body {
+            padding: 20px;
+        }
+        
+        .job-detail {
+            margin-bottom: 12px;
+            display: flex;
+        }
+        
+        .job-detail i {
+            color: var(--primary);
+            min-width: 24px;
+            margin-right: 10px;
+        }
+        
+        .btn-apply {
+            background: var(--primary);
+            border: none;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-apply:hover {
+            background: #2e59d9;
+            transform: scale(1.05);
+        }
+        
+        .owner-profile {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .owner-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .filter-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .distance-badge {
+            background-color: var(--info);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        
+        .gender-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 5px;
+            font-size: 12px;
+        }
+        
+        .gender-male {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .gender-female {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .gender-both {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .job-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold">Pet Care Part-Time Jobs</h1>
+            <p class="lead">Find flexible opportunities to work with animals near you</p>
+            <div class="mt-4">
+                <span class="badge bg-primary me-2">Veterinary</span>
+                <span class="badge bg-success me-2">Grooming</span>
+                <span class="badge bg-info me-2">Boarding</span>
+                <span class="badge bg-warning">Pet Stores</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-section">
+                    <h5 class="filter-title">Filter Jobs</h5>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Gender Preference</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="maleCheck" checked>
+                            <label class="form-check-label" for="maleCheck">
+                                <span class="gender-icon gender-male"><i class="fas fa-mars"></i></span> Male
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="femaleCheck" checked>
+                            <label class="form-check-label" for="femaleCheck">
+                                <span class="gender-icon gender-female"><i class="fas fa-venus"></i></span> Female
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="bothCheck" checked>
+                            <label class="form-check-label" for="bothCheck">
+                                <span class="gender-icon gender-both"><i class="fas fa-venus-mars"></i></span> Both
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Distance from you</label>
+                        <select class="form-select">
+                            <option>Within 5 km</option>
+                            <option selected>Within 10 km</option>
+                            <option>Within 15 km</option>
+                            <option>Within 20 km</option>
+                            <option>Any distance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Shift Timing</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="morningCheck" checked>
+                            <label class="form-check-label" for="morningCheck">Morning</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="afternoonCheck" checked>
+                            <label class="form-check-label" for="afternoonCheck">Afternoon</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="eveningCheck" checked>
+                            <label class="form-check-label" for="eveningCheck">Evening</label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-primary">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="https://via.placeholder.com/100" class="rounded-circle mb-3" alt="Profile">
+                        <h5 class="card-title">Your Profile</h5>
+                        <p class="card-text text-muted">Chennai, Tamil Nadu</p>
+                        <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>Within 10 km radius</p>
+                        <div class="d-grid gap-2">
+                            <a href="#" class="btn btn-outline-primary">Update Preferences</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="mb-0">Available Positions</h3>
+                    <div>
+                        <span class="text-muted me-2">12 jobs found</span>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <!-- Job Card 1 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">Pawfect Pet Clinic <span class="distance-badge">8 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Velachery</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Dr. S. Kumar
+                                        <span class="gender-icon gender-male ms-2"><i class="fas fa-mars"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> 4 hrs morning (9:00 AM–1:00 PM)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹400–₹600/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Feed pets, assist in grooming, clean cages</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 2 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">Happy Paws Pet Boarding <span class="distance-badge">12 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Anna Nagar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Mrs. R. Anitha
+                                        <span class="gender-icon gender-female ms-2"><i class="fas fa-venus"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> Full day / 8 hrs (with lunch break)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹600–₹900/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Walk dogs, feed animals, maintain hygiene</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 3 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">VetCare Animal Hospital <span class="distance-badge">5 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Adyar</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Dr. Manoj
+                                        <span class="gender-icon gender-male ms-2"><i class="fas fa-mars"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> 3–4 hrs evening (4:00–8:00 PM)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹350–₹550/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Assist doctor, handle small pets, clean equipment</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 4 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">Pet Bliss Grooming Studio <span class="distance-badge">7 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Nungambakkam</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Google Maps Listing
+                                        <span class="gender-icon gender-both ms-2"><i class="fas fa-venus-mars"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> 4 hrs afternoon (1:00–5:00 PM)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹400–₹650/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Bathe pets, brush fur, manage grooming tools</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 5 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">Furry Friends Boarding <span class="distance-badge">15 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Tambaram</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Local Listing
+                                        <span class="gender-icon gender-both ms-2"><i class="fas fa-venus-mars"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> 4 hrs morning (7:00–11:00 AM)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹350–₹550/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Walk pets, feed them, clean kennels</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Card 6 -->
+                    <div class="col-md-6">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h5 class="job-title">Animal World Clinic <span class="distance-badge">3 km</span></h5>
+                                <p class="location mb-0"><i class="fas fa-map-marker-alt"></i> Mylapore</p>
+                            </div>
+                            <div class="job-body">
+                                <div class="job-detail">
+                                    <i class="fas fa-user-md"></i>
+                                    <div>
+                                        <strong>Owner:</strong> Dr. Rajesh
+                                        <span class="gender-icon gender-male ms-2"><i class="fas fa-mars"></i></span>
+                                    </div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <div><strong>Shift:</strong> Half-day (morning or evening)</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <div><strong>Fare:</strong> ₹400–₹650/day</div>
+                                </div>
+                                <div class="job-detail">
+                                    <i class="fas fa-tasks"></i>
+                                    <div><strong>Duties:</strong> Support treatments, feed pets, calm anxious animals</div>
+                                </div>
+                                <div class="d-grid mt-3">
+                                    <button class="btn btn-apply">Apply Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Owner Profile Section -->
+                <div class="owner-profile" id="ownerProfile">
+                    <div class="owner-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-0">Dr. S. Kumar</h3>
+                            <p class="text-muted mb-0">Owner, Pawfect Pet Clinic</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('ownerProfile').style.display='none'">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="https://via.placeholder.com/200" class="profile-img mb-3" alt="Dr. S. Kumar">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-envelope me-2"></i> Contact Owner
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h5>About</h5>
+                            <p>Dr. S. Kumar is a licensed veterinarian with over 12 years of experience in small animal care. He founded Pawfect Pet Clinic in 2015 with a mission to provide affordable, quality care for pets in the Velachery area.</p>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5>Clinic Details</h5>
+                                    <p><i class="fas fa-map-marker-alt me-2 text-primary"></i> 24, First Street, Velachery, Chennai</p>
+                                    <p><i class="fas fa-phone me-2 text-primary"></i> +91 98765 43210</p>
+                                    <p><i class="fas fa-clock me-2 text-primary"></i> Mon-Sat: 9AM-9PM, Sun: 10AM-2PM</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Job Requirements</h5>
+                                    <p><i class="fas fa-graduation-cap me-2 text-primary"></i> Basic animal care knowledge</p>
+                                    <p><i class="fas fa-user me-2 text-primary"></i> Minimum age: 18 years</p>
+                                    <p><i class="fas fa-certificate me-2 text-primary"></i> Experience preferred but not required</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5>Employee Reviews</h5>
+                                <div class="d-flex align-items-start mt-3">
+                                    <img src="https://via.placeholder.com/50" class="rounded-circle me-3" alt="Reviewer">
+                                    <div>
+                                        <strong>Priya R.</strong>
+                                        <div class="text-warning">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <p class="mb-0">"Dr. Kumar is very supportive and teaches you a lot about animal care. Flexible timings and good work environment."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer ">
+        <div class="container-custom text-center">
+            <h3 class="mb-3"><i class="bi bi-wallet2 me-2"></i>EarnBuddy</h3>
+            <p class="mb-4">Connecting students with local businesses for flexible part-time work</p>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="https://www.facebook.com/" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                <a href="https://www.instagram.com/" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                <a href="https://x.com/" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                <a href="https://in.linkedin.com/" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 EarnBuddy. All rights reserved.</p>
+        </div>
+    </div>
+   
+</body>
+</html>
